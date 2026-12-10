@@ -8,37 +8,60 @@ const router = express.Router();
 // render login/register pages
 router.get('/login', (req, res) => {
   if (req.session && req.session.user) return res.redirect('/events');
-  res.render('login');
+  res.render('login', {
+    error: null,
+    registered: req.query.registered === 'true'
+  });
 });
 
 router.get('/register', (req, res) => {
   if (req.session && req.session.user) return res.redirect('/my-events');
-  res.render('register');
+  res.render('register', { error: null });
 });
 
 // handle register
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const name = (req.body.name || '').trim();
+    const email = (req.body.email || '').trim().toLowerCase();
+    const password = req.body.password || '';
+    if (!name || !email || !password) {
+      return res.status(400).render('register', { error: 'Please fill in all fields.' });
+    }
     const hashed = await bcrypt.hash(password, 10);
     await db.query('INSERT INTO users (name,email,password) VALUES (?, ?, ?)', [name, email, hashed]);
-    res.redirect('/login');
+    res.redirect('/login?registered=true');
   } catch (err) {
-    if (err.code === 'ER_DUP_ENTRY') return res.send('Email already registered');
+    if (err.code === 'ER_DUP_ENTRY') {
+      return res.status(400).render('register', { error: 'An account with this email already exists.' });
+    }
     console.error(err);
-    res.status(500).send('Server error');
+    res.status(500).render('register', { error: 'Unable to create account. Please try again.' });
   }
 });
 
 // handle login
 router.post('/login', async (req, res) => {
   try {
-    const { email, password, rememberMe } = req.body;
-    const rows = await db.query('SELECT * FROM users WHERE email = ?', [email]);
-    if (rows.length === 0) return res.send('User not found');
+    const email = (req.body.email || '').trim().toLowerCase();
+    const password = req.body.password || '';
+    const rememberMe = req.body.rememberMe;
+
+    const rows = await db.query('SELECT * FROM users WHERE LOWER(email) = LOWER(?)', [email]);
+    if (rows.length === 0) {
+      return res.status(401).render('login', {
+        error: 'No account found with that email address.',
+        registered: false
+      });
+    }
     const user = rows[0];
     const ok = await bcrypt.compare(password, user.password);
-    if (!ok) return res.send('Wrong password');
+    if (!ok) {
+      return res.status(401).render('login', {
+        error: 'Incorrect password. Please check your credentials or use a Quick Demo Login button.',
+        registered: false
+      });
+    }
     
     // remove password before storing session
     delete user.password;
@@ -57,13 +80,13 @@ router.post('/login', async (req, res) => {
     req.session.save((err) => {
       if (err) {
         console.error('Session save error:', err);
-        return res.status(500).send('Server error');
+        return res.status(500).render('login', { error: 'Server error saving session.', registered: false });
       }
       res.redirect('/events');
     });
   } catch (err) {
     console.error(err);
-    res.status(500).send('Server error');
+    res.status(500).render('login', { error: 'Server error during sign in.', registered: false });
   }
 });
 

@@ -330,6 +330,8 @@ h1, h2 {
   align-items: center;
   gap: 0.85rem;
   margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .nav-btn-login {
@@ -408,7 +410,6 @@ h1, h2 {
 .nav-btn-logout:hover {
   color: white !important;
   background: rgba(255, 255, 255, 0.15);
-}
 }
 
 /* ========== Main Content Area ========== */
@@ -2215,6 +2216,46 @@ body.dark .badge-past {
   top: 50%;
   transform: translateY(-50%);
   font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.auth-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.auth-alert-error {
+  background: rgba(254, 242, 242, 0.9);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #b91c1c;
+}
+
+.auth-alert-success {
+  background: rgba(236, 253, 245, 0.9);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #047857;
+}
+
+body.dark .auth-alert-error {
+  background: rgba(127, 29, 29, 0.35);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+body.dark .auth-alert-success {
+  background: rgba(6, 78, 59, 0.35);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
 }
 .modern-input {
   width: 100%;

@@ -73,8 +73,8 @@ The platform comes pre-seeded with designated credentials for administrative and
 
 | Account Type | Email Address | Password | Role & Permissions |
 | :--- | :--- | :--- | :--- |
-| **Platform Administrator** | `admin@example.com` | `admin123` | Analytics dashboard, roster exports, event curation, submission moderation |
-| **Attendee Demo** | `user@example.com` | `user123` | Event discovery, ticket booking, pass viewing, cancellations, community reviews |
+| **Platform Administrator** | `admin@example.com` | `EvantraAdmin#2026` | Analytics dashboard, roster exports, event curation, submission moderation |
+| **Attendee Demo** | `user@example.com` | `EvantraUser#2026` | Event discovery, ticket booking, pass viewing, cancellations, community reviews |
 
 > [!NOTE]
 > Public registration is open; new users can create personalized accounts via the **Sign Up** interface.

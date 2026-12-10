@@ -236,20 +236,20 @@ function initSQLite() {
     const bcrypt = require('bcryptjs');
     const adminCheck = sqliteDb.prepare('SELECT * FROM users WHERE email = ?').get('admin@example.com');
     if (!adminCheck) {
-      const adminHash = bcrypt.hashSync('admin123', 10);
+      const adminHash = bcrypt.hashSync('EvantraAdmin#2026', 10);
       sqliteDb.prepare('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)').run(
         'Admin User', 'admin@example.com', adminHash, 'admin'
       );
-      console.log('[DB] Created default admin: admin@example.com / admin123');
+      console.log('[DB] Created default admin: admin@example.com');
     }
 
     const userCheck = sqliteDb.prepare('SELECT * FROM users WHERE email = ?').get('user@example.com');
     if (!userCheck) {
-      const userHash = bcrypt.hashSync('user123', 10);
+      const userHash = bcrypt.hashSync('EvantraUser#2026', 10);
       sqliteDb.prepare('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)').run(
         'Demo User', 'user@example.com', userHash, 'user'
       );
-      console.log('[DB] Created demo user: user@example.com / user123');
+      console.log('[DB] Created demo user: user@example.com');
     }
   } catch (err) {
     console.warn('[DB] Could not seed admin user:', err.message);

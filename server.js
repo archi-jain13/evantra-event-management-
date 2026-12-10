@@ -7,6 +7,9 @@ const db = require('./database/db');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Trust reverse proxy headers (Render, Railway, etc.) so HTTPS session cookies persist properly
+app.set('trust proxy', 1);
+
 // Application routes
 const authRoutes = require('./src/routes/auth');
 const eventRoutes = require('./src/routes/events');
@@ -24,11 +27,12 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'event_secret_key',
   resave: false,
   saveUninitialized: false,
-  rolling: 
-  true, // Reset expiration on every response
+  rolling: true, // Reset expiration on every response
+  proxy: true,
   cookie: {
-    secure: process.env.NODE_ENV === 'production', // HTTPS in production
+    secure: 'auto', // Uses Secure on HTTPS (including behind proxy) and works cleanly on HTTP localhost
     httpOnly: true,
+    sameSite: 'lax',
     maxAge: 24 * 60 * 60 * 1000 // 24 hours default (overridden when rememberMe is checked)
   }
 }));

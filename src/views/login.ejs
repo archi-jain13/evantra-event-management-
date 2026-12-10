@@ -2,28 +2,61 @@
 <section class="auth-page-section">
   <div class="auth-card-modern">
     <div class="auth-header">
-      <div class="auth-icon-circle">🔐</div>
+      <div class="auth-icon-circle">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
       <h1>Welcome Back</h1>
       <p>Log in to access your booked events and tickets</p>
     </div>
 
-    <!-- Quick Demo Logins Helper -->
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="auth-alert auth-alert-error">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <% if (typeof registered !== 'undefined' && registered) { %>
+      <div class="auth-alert auth-alert-success">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span>Account created successfully! Sign in below to continue.</span>
+      </div>
+    <% } %>
+
+    <!-- One-Click Quick Demo Logins -->
     <div class="quick-login-pills">
       <span class="quick-title">Quick Demo Login:</span>
-      <button type="button" class="demo-pill-btn" onclick="fillCredentials('user@example.com', 'user123')">
-        👤 Demo User
+      <button type="button" class="demo-pill-btn" onclick="quickDemoLogin('user@example.com', 'EvantraUser#2026')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:-1px; margin-right:4px;">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        Demo User
       </button>
-      <button type="button" class="demo-pill-btn admin-pill" onclick="fillCredentials('admin@example.com', 'admin123')">
-        👑 Admin
+      <button type="button" class="demo-pill-btn admin-pill" onclick="quickDemoLogin('admin@example.com', 'EvantraAdmin#2026')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:-1px; margin-right:4px;">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Admin
       </button>
     </div>
 
-    <form action="/login" method="POST" class="auth-form-styled">
+    <form action="/login" method="POST" class="auth-form-styled" id="loginForm">
       <div class="form-group-modern">
         <label for="email">Email Address</label>
         <div class="input-with-icon">
-          <span class="field-icon">✉️</span>
-          <input type="email" id="email" name="email" placeholder="name@example.com" required class="modern-input">
+          <span class="field-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </span>
+          <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" required class="modern-input">
         </div>
       </div>
 
@@ -33,8 +66,12 @@
           <a href="/forgot-password" class="forgot-link">Forgot password?</a>
         </div>
         <div class="input-with-icon">
-          <span class="field-icon">🔒</span>
-          <input type="password" id="password" name="password" placeholder="Enter your password" required class="modern-input">
+          <span class="field-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </span>
+          <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required class="modern-input">
         </div>
       </div>
       
@@ -56,12 +93,10 @@
 </section>
 
 <script>
-  function fillCredentials(email, pass) {
+  function quickDemoLogin(email, pass) {
     document.getElementById('email').value = email;
     document.getElementById('password').value = pass;
-    const btn = document.querySelector('.btn-auth-submit');
-    btn.style.transform = 'scale(1.02)';
-    setTimeout(() => { btn.style.transform = 'scale(1)'; }, 200);
+    document.getElementById('loginForm').submit();
   }
 </script>
 
