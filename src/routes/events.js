@@ -1,6 +1,6 @@
 // routes/events.js
 const express = require('express');
-const db = require('../../db');
+const db = require('../../database/db');
 const router = express.Router();
 
 // list events with pagination, search, category, and price filters

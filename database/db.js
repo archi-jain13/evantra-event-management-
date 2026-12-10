@@ -5,7 +5,7 @@ const path = require('path');
 const fs = require('fs');
 
 // 1. Automatically load .env if present
-const envPath = path.join(__dirname, '.env');
+const envPath = path.join(__dirname, '..', '.env');
 if (fs.existsSync(envPath)) {
   try {
     const content = fs.readFileSync(envPath, 'utf8');

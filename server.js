@@ -2,23 +2,23 @@
 const express = require('express');
 const session = require('express-session');
 const path = require('path');
-const db = require('./db');
+const db = require('./database/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// routes (will create files next)
-const authRoutes = require('./event-management/routes/auth');
-const eventRoutes = require('./event-management/routes/events');
-const registerRoutes = require('./event-management/routes/register');
-const adminRoutes = require('./event-management/routes/admin');
-const userEventRoutes = require('./event-management/routes/user-events');
-const reviewsRoutes = require('./event-management/routes/reviews');
+// Application routes
+const authRoutes = require('./src/routes/auth');
+const eventRoutes = require('./src/routes/events');
+const registerRoutes = require('./src/routes/register');
+const adminRoutes = require('./src/routes/admin');
+const userEventRoutes = require('./src/routes/user-events');
+const reviewsRoutes = require('./src/routes/reviews');
 
 app.use(express.urlencoded({ extended: false }));
-app.use(express.static(path.join(__dirname, 'event-management/public')));
+app.use(express.static(path.join(__dirname, 'src/public')));
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'event-management/views'));
+app.set('views', path.join(__dirname, 'src/views'));
 
 app.use(session({
   secret: process.env.SESSION_SECRET || 'event_secret_key',

@@ -1,6 +1,6 @@
 // routes/admin.js
 const express = require('express');
-const db = require('../../db');
+const db = require('../../database/db');
 const { ensureAdmin } = require('../middleware/authMiddleware');
 const router = express.Router();
 

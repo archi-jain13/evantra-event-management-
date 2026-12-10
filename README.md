@@ -85,11 +85,16 @@ The platform comes pre-seeded with designated credentials for administrative and
 
 ```
 ├── server.js                      # Application bootstrap, routing configuration & middleware
-├── db.js                          # Hybrid relational database driver (SQLite / MySQL) with transaction support
-├── event_db.sqlite                # Embedded SQLite database (1,500+ curated records)
 ├── package.json                   # Dependency definitions and scripts
+├── Dockerfile                     # Containerized deployment definition
+├── render.yaml                    # Cloud deployment blueprint
 │
-└── event-management/
+├── database/
+│   ├── db.js                      # Hybrid database driver (SQLite / MySQL) with transaction support
+│   ├── schema.sql                 # Unified relational database schema
+│   └── event_db.sqlite            # Embedded SQLite database (1,500+ curated records)
+│
+└── src/
     ├── middleware/
     │   └── authMiddleware.js      # Session-based route guards and role-based access control
     ├── public/

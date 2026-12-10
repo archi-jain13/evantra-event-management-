@@ -1,6 +1,6 @@
 // routes/register.js
 const express = require('express');
-const db = require('../../db');
+const db = require('../../database/db');
 const { ensureAuthenticated } = require('../middleware/authMiddleware');
 const router = express.Router();
 
